@@ -329,7 +329,7 @@ def format_medical_card(text):
     if not text:
         return ""
 
-    if text.startswith("⚠️"):
+    if text.startswith("⚠️") or text.strip().startswith("Clinical Service Notice:"):
         clean_alert_text = text.replace(chr(10), '<br>')
         return (
             '<div class="med-alert-box" style="background:#fffbeb; border:1.5px solid #fef3c7; border-left:4px solid #f59e0b; border-radius:12px; padding:14px 18px; margin:6px 0;">'
@@ -943,24 +943,24 @@ UI_STRINGS = {
         "trust_multilingual": "Multilingual<br>Guidance",
         "or_divider": "or",
         "verified_user": "Verified User",
-        "nav_chat": "💬 Chat Assistant",
-        "nav_history": "🕒 Consultation History",
-        "nav_settings": "⚙️ Settings",
+        "nav_chat": " Chat Assistant",
+        "nav_history": " Consultation History",
+        "nav_settings": "⚙️Settings",
         "consult_lang": "Consultation Language",
-        "test_mode_toggle": "🧪 Test Mode: Disable Groq",
+        "test_mode_toggle": " Test Mode: Disable Groq",
         "test_mode_help": "Enable this to demonstrate that answers are fetched directly from your medical textbook without Groq AI.",
         "textbooks_ready": "Medical Textbooks: {count:,} vectors ready",
         "connecting_library": "Connecting Medical Library...",
         "loading_vectors": "Loading 77,636 verified vectors from 9 textbooks",
-        "btn_connect_now": "🔄 Connect Textbooks Now",
+        "btn_connect_now": " Connect Textbooks Now",
         "btn_clear_history": "Clear History",
         "clear_history_help": "Reset conversation",
         "btn_sign_out": "Sign Out",
         "sign_out_help": "Sign out of portal",
-        "emergency_title": "⚠️ EMERGENCY ASSISTANCE",
+        "emergency_title": " EMERGENCY ASSISTANCE",
         "emergency_desc": "If you or someone else is experiencing critical or life-threatening symptoms:",
-        "ambulance": "🚑 Ambulance: <b>108 / 112</b>",
-        "helpline": "📞 National Health Helpline: <b>1800-180-1104</b>",
+        "ambulance": " Ambulance: <b>108 / 112</b>",
+        "helpline": " National Health Helpline: <b>1800-180-1104</b>",
         "disclaimer": "UpCharika provides clinical triage and health information support only. Always consult a licensed medical practitioner for diagnosis.",
         "chat_title": "UpCharika Clinical Assistant",
         "chat_subtitle": "Active Clinical Engine • Medical Textbook RAG + Groq AI",
@@ -971,10 +971,10 @@ UI_STRINGS = {
         "input_placeholder": "Ask a medical question or describe clinical symptoms...",
         "evaluating_spinner": "Evaluating clinical inquiry...",
         "translating_spinner": "Translating consultation to {lang}...",
-        "badge_rag_groq": "📖 Medical Textbook Grounded + Groq AI",
-        "badge_textbook_direct": "📚 100% Direct Textbook (Groq OFF)",
-        "badge_groq": "⚡ Groq AI Engine",
-        "badge_offline": "📋 Offline Clinical KB"
+        "badge_rag_groq": " Medical Textbook Grounded + Groq AI",
+        "badge_textbook_direct": " 100% Direct Textbook (Groq OFF)",
+        "badge_groq": " Groq AI Engine",
+        "badge_offline": " Offline Clinical KB"
     },
     "Marathi": {
         "portal_tag": "क्लिनिकल एआय पोर्टल",
@@ -1002,24 +1002,24 @@ UI_STRINGS = {
         "trust_multilingual": "त्रिभाषिक<br>मार्गदर्शन",
         "or_divider": "किंवा",
         "verified_user": "सत्यापित वापरकर्ता",
-        "nav_chat": "💬 चॅट सहाय्यक",
-        "nav_history": "🕒 सल्लागार इतिहास",
-        "nav_settings": "⚙️ सेटिंग्ज",
+        "nav_chat": " चॅट सहाय्यक",
+        "nav_history": " सल्लागार इतिहास",
+        "nav_settings": " सेटिंग्ज",
         "consult_lang": "सल्लागार भाषा",
-        "test_mode_toggle": "🧪 चाचणी मोड: ग्रॉक बंद करा",
+        "test_mode_toggle": " चाचणी मोड: ग्रॉक बंद करा",
         "test_mode_help": "ग्रॉक AI शिवाय थेट वैद्यकीय संदर्भ ग्रंथातून उत्तरे घेतली जातात हे दाखवण्यासाठी हे चालू करा.",
         "textbooks_ready": "वैद्यकीय संदर्भ ग्रंथ: {count:,} वेक्टर्स सज्ज",
         "connecting_library": "वैद्यकीय ग्रंथालय जोडत आहे...",
         "loading_vectors": "९ संदर्भ ग्रंथांमधून ७७,६३६ वेक्टर्स लोड करत आहे",
-        "btn_connect_now": "🔄 संदर्भ ग्रंथ आता जोडा",
+        "btn_connect_now": " संदर्भ ग्रंथ आता जोडा",
         "btn_clear_history": "इतिहास साफ करा",
         "clear_history_help": "संभाषण रीसेट करा",
         "btn_sign_out": "बाहेर पडा",
         "sign_out_help": "पोर्टलमधून बाहेर पडा",
-        "emergency_title": "⚠️ तातडीची वैद्यकीय मदत",
+        "emergency_title": " तातडीची वैद्यकीय मदत",
         "emergency_desc": "जर तुम्ही किंवा इतर कोणी गंभीर किंवा जीवघेणी लक्षणे अनुभवत असाल तर:",
-        "ambulance": "🚑 रुग्णवाहिका: <b>108 / 112</b>",
-        "helpline": "📞 राष्ट्रीय आरोग्य हेल्पलाइन: <b>1800-180-1104</b>",
+        "ambulance": " रुग्णवाहिका: <b>108 / 112</b>",
+        "helpline": " राष्ट्रीय आरोग्य हेल्पलाइन: <b>1800-180-1104</b>",
         "disclaimer": "उपचारिका केवळ क्लिनिकल ट्रायज आणि आरोग्य माहिती सहाय्य प्रदान करते. निश्चित निदानासाठी नेहमी परवानाधारक डॉक्टरांचा सल्ला घ्या.",
         "chat_title": "उपचारिका क्लिनिकल सहाय्यक",
         "chat_subtitle": "सक्रिय क्लिनिकल इंजिन • वैद्यकीय संदर्भ ग्रंथ RAG + ग्रॉक AI",
@@ -1030,10 +1030,10 @@ UI_STRINGS = {
         "input_placeholder": "वैद्यकीय प्रश्न विचारा किंवा लक्षणांचे वर्णन करा...",
         "evaluating_spinner": "वैद्यकीय प्रश्नाचे विश्लेषण करत आहे...",
         "translating_spinner": "सल्लागार {lang} मध्ये अनुवादित करत आहे...",
-        "badge_rag_groq": "📖 वैद्यकीय ग्रंथ आधारित + ग्रॉक AI",
-        "badge_textbook_direct": "📚 १००% थेट वैद्यकीय ग्रंथ (ग्रॉक बंद)",
-        "badge_groq": "⚡ ग्रॉक AI इंजिन",
-        "badge_offline": "📋 ऑफलाइन क्लिनिकल ज्ञानकोश"
+        "badge_rag_groq": " वैद्यकीय ग्रंथ आधारित + ग्रॉक AI",
+        "badge_textbook_direct": " १००% थेट वैद्यकीय ग्रंथ (ग्रॉक बंद)",
+        "badge_groq": " ग्रॉक AI इंजिन",
+        "badge_offline": " ऑफलाइन क्लिनिकल ज्ञानकोश"
     },
     "Hindi": {
         "portal_tag": "क्लिनिकल एआई पोर्टल",
@@ -1061,24 +1061,24 @@ UI_STRINGS = {
         "trust_multilingual": "त्रिभाषी<br>मार्गदर्शन",
         "or_divider": "या",
         "verified_user": "सत्यापित उपयोगकर्ता",
-        "nav_chat": "💬 चैट सहायक",
-        "nav_history": "🕒 परामर्श इतिहास",
-        "nav_settings": "⚙️ सेटिंग्स",
+        "nav_chat": " चैट सहायक",
+        "nav_history": " परामर्श इतिहास",
+        "nav_settings": " सेटिंग्स",
         "consult_lang": "परामर्श भाषा",
-        "test_mode_toggle": "🧪 परीक्षण मोड: ग्रॉक अक्षम करें",
+        "test_mode_toggle": " परीक्षण मोड: ग्रॉक अक्षम करें",
         "test_mode_help": "ग्रॉक AI के बिना सीधे चिकित्सा पाठ्यपुस्तकों से उत्तर प्राप्त करने के लिए इसे चालू करें।",
         "textbooks_ready": "चिकित्सा संदर्भ ग्रंथ: {count:,} वेक्टर्स तैयार",
         "connecting_library": "चिकित्सा पुस्तकालय कनेक्ट हो रहा है...",
         "loading_vectors": "९ संदर्भ पुस्तकों से ७७,६३६ वेक्टर्स लोड हो रहे हैं",
-        "btn_connect_now": "🔄 संदर्भ पुस्तकें अभी कनेक्ट करें",
+        "btn_connect_now": " संदर्भ पुस्तकें अभी कनेक्ट करें",
         "btn_clear_history": "इतिहास हटाएं",
         "clear_history_help": "बातचीत रीसेट करें",
         "btn_sign_out": "लॉग आउट करें",
         "sign_out_help": "पोर्टल से बाहर निकलें",
-        "emergency_title": "⚠️ आपातकालीन सहायता",
+        "emergency_title": " आपातकालीन सहायता",
         "emergency_desc": "यदि आप या कोई अन्य व्यक्ति गंभीर या जानलेवा लक्षण महसूस कर रहा है:",
-        "ambulance": "🚑 एम्बुलेंस: <b>108 / 112</b>",
-        "helpline": "📞 राष्ट्रीय स्वास्थ्य हेल्पलाइन: <b>1800-180-1104</b>",
+        "ambulance": " एम्बुलेंस: <b>108 / 112</b>",
+        "helpline": " राष्ट्रीय स्वास्थ्य हेल्पलाइन: <b>1800-180-1104</b>",
         "disclaimer": "उपचारिका केवल चिकित्सीय ट्राइएज और स्वास्थ्य जानकारी सहायता प्रदान करती है। अंतिम निदान के लिए हमेशा लाइसेंस प्राप्त चिकित्सक से परामर्श लें।",
         "chat_title": "उपचारिका चिकित्सीय सहायक",
         "chat_subtitle": "सक्रिय चिकित्सीय इंजन • चिकित्सा पाठ्यपुस्तक RAG + ग्रॉक AI",
@@ -1089,10 +1089,10 @@ UI_STRINGS = {
         "input_placeholder": "चिकित्सीय प्रश्न पूछें या लक्षणों का वर्णन करें...",
         "evaluating_spinner": "चिकित्सीय प्रश्न का विश्लेषण हो रहा है...",
         "translating_spinner": "परामर्श {lang} में अनुवादित हो रहा है...",
-        "badge_rag_groq": "📖 चिकित्सा ग्रंथ आधारित + ग्रॉक AI",
-        "badge_textbook_direct": "📚 १००% सीधा चिकित्सा ग्रंथ (ग्रॉक बंद)",
-        "badge_groq": "⚡ ग्रॉक AI इंजन",
-        "badge_offline": "📋 ऑफलाइन चिकित्सीय ज्ञानकोश"
+        "badge_rag_groq": " चिकित्सा ग्रंथ आधारित + ग्रॉक AI",
+        "badge_textbook_direct": " १००% सीधा चिकित्सा ग्रंथ (ग्रॉक बंद)",
+        "badge_groq": " ग्रॉक AI इंजन",
+        "badge_offline": " ऑफलाइन चिकित्सीय ज्ञानकोश"
     }
 }
 
@@ -1644,30 +1644,30 @@ def chatbot_ui(username):
 
         suggestions_map = {
             "English": [
-                ("💬", "I have fever, headache, and chills for 48 hours"),
-                ("💊", "First-aid protocol for acute acid reflux"),
-                ("🩺", "Clinical criteria for Type 2 diabetes screening"),
-                ("⚠️", "Warning signs requiring immediate emergency evaluation"),
+                "I have fever, headache, and chills for 48 hours",
+                "First-aid protocol for acute acid reflux",
+                "Clinical criteria for Type 2 diabetes screening",
+                "Warning signs requiring immediate emergency evaluation",
             ],
             "Marathi": [
-                ("💬", "मला २ दिवसांपासून ताप, डोकेदुखी आणि थंडी भरली आहे"),
-                ("💊", "तीव्र ॲसिडिटी / पित्तासाठी तातडीचे प्रथमोपचार"),
-                ("🩺", "टाईप २ मधुमेहाची लक्षणे व तपासणी निकष"),
-                ("⚠️", "तातडीने रुग्णालयात जाण्याची आवश्यकता असणारी धोक्याची लक्षणे"),
+                "मला २ दिवसांपासून ताप, डोकेदुखी आणि थंडी भरली आहे",
+                "तीव्र ॲसिडिटी / पित्तासाठी तातडीचे प्रथमोपचार",
+                "टाईप २ मधुमेहाची लक्षणे व तपासणी निकष",
+                "तातडीने रुग्णालयात जाण्याची आवश्यकता असणारी धोक्याची लक्षणे",
             ],
             "Hindi": [
-                ("💬", "मुझे २ दिनों से बुखार, सिरदर्द और ठंड लग रही है"),
-                ("💊", "तीव्र एसिडिटी / गैस के लिए प्राथमिक उपचार"),
-                ("🩺", "टाइप २ डायबिटीज के लक्षण और जांच के नियम"),
-                ("⚠️", "तत्काल आपातकालीन चिकित्सा की आवश्यकता वाले खतरे के संकेत"),
+                "मुझे २ दिनों से बुखार, सिरदर्द और ठंड लग रही है",
+                "तीव्र एसिडिटी / गैस के लिए प्राथमिक उपचार",
+                "टाइप २ डायबिटीज के लक्षण और जांच के नियम",
+                "तत्काल आपातकालीन चिकित्सा की आवश्यकता वाले खतरे के संकेत",
             ]
         }
         suggestions = suggestions_map.get(lang, suggestions_map["English"])
         col_s1, col_s2 = st.columns(2)
-        for idx, (icon, text) in enumerate(suggestions):
+        for idx, text in enumerate(suggestions):
             col = col_s1 if idx % 2 == 0 else col_s2
             with col:
-                if st.button(f"{icon}  {text}", key=f"sugg_{idx}", use_container_width=True):
+                if st.button(text, key=f"sugg_{idx}", use_container_width=True):
                     st.session_state.chat_history.append({"role": "user", "text": text})
                     with st.spinner(t("evaluating_spinner")):
                         try:
@@ -1761,7 +1761,7 @@ def chatbot_ui(username):
                 translated = translate_text(answer, lang, force_offline=force_offline)
             except Exception as e:
                 answer = str(e)
-                translated = f"⚠️ Clinical Service Notice: {str(e)}"
+                translated = f" Clinical Service Notice: {str(e)}"
                 source = "notice"
 
             audio = None

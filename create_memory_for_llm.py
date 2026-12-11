@@ -15,7 +15,7 @@ DB_FAISS_PATH = "vectorstore/db_faiss"
 os.makedirs(DB_FAISS_PATH, exist_ok=True)
 
 def load_pdf_files(data_path):
-    print("📂 Loading PDFs from:", data_path)
+    print("Loading PDFs from:", data_path)
     pdf_files = [os.path.join(data_path, f) for f in os.listdir(data_path) if f.endswith(".pdf")]
 
     if not pdf_files:
@@ -39,19 +39,19 @@ def load_pdf_files(data_path):
                             "text": text,
                             "metadata": metadata
                         })
-                        print(f"✅ Page {page_num+1}: {len(text)} chars")
+                        print(f" Page {page_num+1}: {len(text)} chars")
         except Exception as e:
-            print(f"❌ Error in {pdf_path}: {str(e)}")
+            print(f" Error in {pdf_path}: {str(e)}")
     
     end_time = time.time()  # 🕒 End Time
-    print(f"⏳ PDF Loading Time: {end_time - start_time:.2f} seconds")  # ⬅️ Print time taken
+    print(f" PDF Loading Time: {end_time - start_time:.2f} seconds")  # ⬅️ Print time taken
 
     if not documents:
-        raise ValueError("⚠ No text extracted from PDFs!")
+        raise ValueError("No text extracted from PDFs!")
     return documents
 
 def create_chunks(extracted_data):
-    print("⏳ Creating text chunks...")
+    print(" Creating text chunks...")
     start_time = time.time()
 
     text_splitter = RecursiveCharacterTextSplitter(
@@ -65,11 +65,11 @@ def create_chunks(extracted_data):
     chunks = text_splitter.create_documents(texts, metadatas=metadatas)
 
     end_time = time.time()
-    print(f"✅ Chunking completed in {end_time - start_time:.2f} seconds")  # ⬅️ Print time taken
+    print(f"Chunking completed in {end_time - start_time:.2f} seconds")  # ⬅️ Print time taken
     return chunks
 
 def store_in_faiss(text_chunks):
-    print("⏳ Storing in FAISS...")
+    print("Storing in FAISS...")
     start_time = time.time()
 
     embedding_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
@@ -81,13 +81,13 @@ def store_in_faiss(text_chunks):
     db.save_local(DB_FAISS_PATH)
 
     end_time = time.time()
-    print(f"✅ FAISS Vector Store created in {end_time - start_time:.2f} seconds")  # ⬅️ Print time taken
+    print(f" FAISS Vector Store created in {end_time - start_time:.2f} seconds")  # ⬅️ Print time taken
 
 if __name__ == "__main__":
-    print("🚀 Starting document processing...")
+    print("Starting document processing...")
     
     extracted_data = load_pdf_files(DATA_PATH)  # PDF Load Time Check
     text_chunks = create_chunks(extracted_data)  # Chunking Time Check
     store_in_faiss(text_chunks)  # FAISS Store Time Check
     
-    print("🎉 Vector store creation complete!")
+    print("Vector store creation complete!")
